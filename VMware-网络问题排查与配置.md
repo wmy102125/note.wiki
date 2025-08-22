@@ -31,13 +31,16 @@ NAT：使用主机网络，但是走不了vpn
 <img width="947" height="894" alt="image" src="https://github.com/user-attachments/assets/5f3eb35c-cb14-4019-83a8-9448fcb54a6f" />
 自己的vpn首先要检查下是否开启了监听所有ip端口的选项，我的vpn工具是clash，我一开这个选项没有打开，在虚拟机那边的浏览器就没法访问外网
 <img width="1262" height="828" alt="image" src="https://github.com/user-attachments/assets/9478ef1d-8190-43ee-b6d4-015bf2e5a179" />
-虚拟机的浏览器设置
+## 虚拟机的浏览器设置
 <img width="1257" height="627" alt="image" src="https://github.com/user-attachments/assets/15e86fb9-0ee4-4d81-8d3b-bf42d1eb7b9e" />
 <img width="1116" height="681" alt="image" src="https://github.com/user-attachments/assets/d487ce09-e02c-4498-8b11-e1cb0227f49d" />
+
 No proxy for
+
 ``
 localhost;127.*;10.*;172.16.*;172.17.*;172.18.*;172.19.*;172.20.*;172.21.*;172.22.*;172.23.*;172.24.*;172.25.*;172.26.*;172.27.*;172.28.*;172.29.*;172.30.*;172.31.*;192.168.*
 ``
+
 以上完成后，虚拟机的浏览器可以访问外网了
 如果是自己家的网络，这样设置就可以了，自己主机能访问vpn，那么虚拟机也可以访问vpn走外网
 但是我的情况不行，我用的公司的wifi，公司Wi-Fi网络启用了 **AP隔离**，导致桥接模式失败。虚拟机无法作为独立设备与网络中的其他设备（包括主机）通信
@@ -48,15 +51,19 @@ localhost;127.*;10.*;172.16.*;172.17.*;172.18.*;172.19.*;172.20.*;172.21.*;172.2
 解决方案：虚拟机NAT+在虚拟机里设置HTTP/HTTPS代理，让所有外网请求走主机VPN
 <img width="1056" height="972" alt="image" src="https://github.com/user-attachments/assets/c968777f-369b-48b8-b0f4-d99f9a893435" />
 在主机windows下查看局域网ip，我的主机ip是10.56.68.20
+
 ``ipconfig``
+
 <img width="942" height="1005" alt="image" src="https://github.com/user-attachments/assets/f35da11e-caf1-4b7a-90c4-e7ac69330fd7" />
-在虚拟机中配置代理
+## 在虚拟机中配置代理
+
 ``
 export http_proxy="http://10.56.68.20:7890"
 export https_proxy="http://10.56.68.20:7890"
 ``
 
 再次测试curl -I https://www.google.com还是不行，需要加上我们主机ip
+
 ``
 curl -x http://10.56.68.20 -I https://www.google.com 
 ``
